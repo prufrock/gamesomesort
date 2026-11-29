@@ -51,6 +51,23 @@
                 "type": "monster",
                 "tappable": false,
                 "visible": true
+            },
+            "4": {
+                "card": {
+                    "hitPoints": 2,
+                    "movement": [[0,1,0], [0,-1,0], [0,-1,0]]
+                },
+                "color": [0.5, 0.0, 0.5],
+                "onWake": [],
+                "model": "square-bella.usdz",
+                "onTap": [],
+                "position": [0.0, 0.0, 0.95],
+                "radius": 0.1,
+                "rotationDegY": 180,
+                "scale": 0.3,
+                "type": "monster",
+                "tappable": false,
+                "visible": true
             }
         },
         "tiles": {
@@ -304,6 +321,146 @@
                 "scale": 0.95,
                 "tappable": false,
                 "visible": true
+            },
+            "13": {
+                "color": [0.2, 0.2, 0.0],
+                "lights": [],
+                "model": "button-one",
+                "name": "wall",
+                "onEnter": [],
+                "onTap": [],
+                "position": [0.0, 0.0, 1.25],
+                "radius": 0.5,
+                "rotationDegY": 0,
+                "scale": 1.0,
+                "tappable": false,
+                "visible": true
+            },
+            "14": {
+                "color": [0.0, 0.9, 0.0],
+                "lights": [],
+                "model": "button-one",
+                "name": "doorL004D002",
+                "onEnter": [
+                    {
+                        "gotoExit": {
+                            "levelId": "w001L006",
+                            "doorId": "doorL006D001"
+                        }
+                    }
+                ],
+                "onTap": [],
+                "position": [0.0, 0.0, 1.0],
+                "radius": 0.5,
+                "rotationDegY": 0,
+                "scale": 0.95,
+                "tappable": false,
+                "visible": true
+            },
+            "15": {
+                "color": [0.0, 0.9, 0.0],
+                "lights": [],
+                "model": "button-one",
+                "name": "doorL006D001",
+                "onEnter": [
+                    {
+                        "gotoExit": {
+                            "levelId": "w001L004",
+                            "doorId": "doorL004D002"
+                        }
+                    }
+                ],
+                "onTap": [],
+                "position": [0.0, 0.0, 1.0],
+                "radius": 0.5,
+                "rotationDegY": 0,
+                "scale": 0.95,
+                "tappable": false,
+                "visible": true
+            },
+            "16": {
+                "color": [0.0, 0.9, 0.0],
+                "lights": [],
+                "model": "button-one",
+                "name": "doorL004D003",
+                "onEnter": [
+                    {
+                        "gotoExit": {
+                            "levelId": "w001L007",
+                            "doorId": "doorL007D001"
+                        }
+                    }
+                ],
+                "onTap": [],
+                "position": [0.0, 0.0, 1.0],
+                "radius": 0.5,
+                "rotationDegY": 0,
+                "scale": 0.95,
+                "tappable": false,
+                "visible": true
+            },
+            "17": {
+                "color": [0.0, 0.9, 0.0],
+                "lights": [],
+                "model": "button-one",
+                "name": "doorL007D001",
+                "onEnter": [
+                    {
+                        "gotoExit": {
+                            "levelId": "w001L004",
+                            "doorId": "doorL004D003"
+                        }
+                    }
+                ],
+                "onTap": [],
+                "position": [0.0, 0.0, 1.0],
+                "radius": 0.5,
+                "rotationDegY": 0,
+                "scale": 0.95,
+                "tappable": false,
+                "visible": true
+            },
+            "18": {
+                "color": [0.0, 0.9, 0.0],
+                "lights": [],
+                "model": "button-one",
+                "name": "doorL004D004",
+                "onEnter": [
+                    {
+                        "gotoExit": {
+                            "levelId": "w001L008",
+                            "doorId": "doorL008D001"
+                        }
+                    }
+                ],
+                "onTap": [],
+                "position": [0.0, 0.0, 1.0],
+                "radius": 0.5,
+                "rotationDegY": 0,
+                "scale": 0.95,
+                "tappable": false,
+                "visible": true
+            },
+            "19": {
+                "color": [0.0, 0.9, 0.0],
+                "lights": [],
+                "model": "button-one",
+                "name": "doorL008D001",
+                "onEnter": [
+                    {
+                        "gotoExit": {
+                            "levelId": "w001L004",
+                            "doorId": "doorL004D004"
+                        }
+                    }
+                ],
+                "onTap": [],
+                "position": [0.0, 0.0, 1.0],
+                "radius": 0.5,
+                "rotationDegY": 0,
+                "scale": 0.95,
+                "tappable": false,
+                "visible": true
             }
         },
         "things": {
@@ -483,6 +640,18 @@
         "w001L005": {
             "name": "w001L005",
             "path": "w001L005"
+        },
+        "w001L006": {
+            "name": "w001L006",
+            "path": "w001L006"
+        },
+        "w001L007": {
+            "name": "w001L007",
+            "path": "w001L007"
+        },
+        "w001L008": {
+            "name": "w001L008",
+            "path": "w001L008"
         }
     },
     "name": "world001",

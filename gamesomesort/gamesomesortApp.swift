@@ -27,7 +27,7 @@ struct gamesomesortApp: App {
         services: AppCoreConfig.Services(
           renderService: AppCoreConfig.Services.RenderService(
             type: .tileBased,
-            clearColor: (0.3, 0.0, 0.3, 1.0),
+            clearColor: (0.0, 0.0, 0.0, 1.0),
             modelConfig: [
               // Don't use instanced rendering for now, to keep non-instanced rendering tested
               .init(name: "box-golem.usdz", renderInstanced: false),
