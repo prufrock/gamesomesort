@@ -148,18 +148,18 @@
                 "visible": true
             },
             "3": {
-                "color": [0.0, 0.9, 0.0],
+                "color": [0.0, 0.0, 0.0],
                 "lights": [],
-                "model": "button-one",
+                "model": "stair-ramp.usdz",
                 "name": "doorL002D002",
                 "onEnter": [
                     {"gotoExit": {"levelId": "w001L003", "doorId": "doorL003D001"}}
                 ],
                 "onTap": [],
-                "position": [0.0, 0.0, 1.0],
+                "position": [0.0, 0.0, 1.05],
                 "radius": 0.5,
-                "rotationDegY": 0,
-                "scale": 0.95,
+                "rotationDegY": 180,
+                "scale": 0.5,
                 "tappable": false,
                 "visible": true
             },
@@ -200,7 +200,7 @@
                     0.0
                 ],
                 "lights": [],
-                "model": "button-one",
+                "model": "stair-ramp.usdz",
                 "name": "doorL003D001",
                 "onEnter": [
                     {
@@ -211,14 +211,10 @@
                     }
                 ],
                 "onTap": [],
-                "position": [
-                    0.0,
-                    0.0,
-                    1.0
-                ],
+                "position": [0.0, 0.0, 1.05],
                 "radius": 0.5,
-                "rotationDegY": 0,
-                "scale": 0.95,
+                "rotationDegY": 180,
+                "scale": 0.5,
                 "tappable": false,
                 "visible": true
             },
