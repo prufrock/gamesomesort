@@ -109,7 +109,9 @@ struct RNDRScene {
     renderPass.renderInstanced(renderEncoder: encoder)
     modelKeysInstanced.forEach { modelName in
       if let model = controllerModel.models[modelName] {
+        encoder.pushDebugGroup(modelName)
         model.renderInstanced(encoder: encoder, scene: self)
+        encoder.popDebugGroup()
       }
     }
   }
