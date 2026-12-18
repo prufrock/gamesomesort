@@ -7,19 +7,28 @@
 
 import MetalKit
 
-class GEOModel: GEOUprightable {
+/// Represents a 3D model for rendering.
+///
+/// Each model has a unique name and is only loaded once for a given set of
+/// rendering parameters. Models are loaded once and reused when rendering
+/// the entities assigned to them.
+final class GEOModel: GEOUprightable {
+  /// The transformation needed to bring the model into upright space.
   var upright = GEOTransform()
+  /// The array of meshes allocated for the either from the loaded file or the primitive.
   var meshes: [GEOMesh] = []
+  /// The filename of the model also used to identify it: unique, configures world entities.
   let name: String
+  /// Whether to use instanced rendering for all instances of the model.
   let renderInstanced: Bool
 
-  /// Create a new GEOModel instance.
+  /// Create a new GEOModel instance by loading the model by name from the application bundle.
   /// - Parameters:
-  ///   - name: The name of the model.
+  ///   - name: The filename of the model also used to identify it: unique, configures world entities.
   ///   - controllerTexture: The texture controller to read textures from.
   ///   - device: The device used to load and render the model.
   ///   - upright: The transformation needed to bring the model into upright space.
-  ///   - renderInstanced: Whether to use instanced render.
+  ///   - renderInstanced: Whether to use instanced rendering for all instances of the model.
   init(
     name: String,
     controllerTexture: ControllerTexture,
@@ -35,7 +44,7 @@ class GEOModel: GEOUprightable {
     asset.loadTextures()
     var mtkMeshes: [MTKMesh] = []
     let mdlMeshes = asset.childObjects(of: MDLMesh.self) as? [MDLMesh] ?? []
-    _ = mdlMeshes.map { mdlMesh in
+    mdlMeshes.forEach { mdlMesh in
       mdlMesh.addTangentBasis(
         forTextureCoordinateAttributeNamed: MDLVertexAttributeTextureCoordinate,
         tangentAttributeNamed: MDLVertexAttributeTangent,
@@ -53,7 +62,14 @@ class GEOModel: GEOUprightable {
     self.renderInstanced = renderInstanced
   }
 
-  // Initialize a model that uses a primitive
+  /// Creates a GEOModel of one of the primive types with it's rendering parameters.
+  /// - Parameters:
+  ///   - name: The name for the model: unique, configures world entities.
+  ///   - primitiveType: One of the type supported by GEOPrimitive.
+  ///   - controllerTexture: The texture source.
+  ///   - device: The device targeted for rendering the model.
+  ///   - upright: Describes how to transfrom the model into upright space.
+  ///   - renderInstanced: Whether to use instanced rendering for all instances of the model.
   init(
     name: String,
     primitiveType: GEOPrimitive,
@@ -63,7 +79,7 @@ class GEOModel: GEOUprightable {
     renderInstanced: Bool
   ) {
     precondition(!name.isEmpty, "Name must not be empty")
-    let mdlMesh = Self.createMesh(primitiveType: primitiveType, device: device)
+    let mdlMesh = primitiveType.createMesh(device: device)
     mdlMesh.vertexDescriptor = MDLVertexDescriptor.defaultLayout
     mdlMesh.addTangentBasis(
       forTextureCoordinateAttributeNamed: MDLVertexAttributeTextureCoordinate,
@@ -71,33 +87,31 @@ class GEOModel: GEOUprightable {
       bitangentAttributeNamed: MDLVertexAttributeBitangent
     )
     let mtkMesh = try! MTKMesh(mesh: mdlMesh, device: device)
-    let mesh = GEOMesh(mdlMesh: mdlMesh, mtkMesh: mtkMesh, controllerTexture: controllerTexture, device: device)
+    let mesh = GEOMesh(
+      mdlMesh: mdlMesh,
+      mtkMesh: mtkMesh,
+      controllerTexture: controllerTexture,
+      device: device
+    )
     self.meshes = [mesh]
     self.name = name
     self.upright = upright
     self.renderInstanced = renderInstanced
   }
-
-  func setTexture(name: String, type: SHDRTextureIndices, controllerTexture: ControllerTexture, device: MTLDevice) {
-    if let texture = controllerTexture.loadTexture(name: name, device: device) {
-      switch type {
-      case BaseColor:
-        meshes[0].submeshes[0].textures.baseColor = texture
-      default:
-        break
-      }
-    }
-  }
 }
 
+/// The primitive options for GEOModel.
+///
+/// The enums functions are defined in an extension to keep the options clear.
 enum GEOPrimitive {
   case plane, sphere, icosahedron
-}
 
-extension GEOModel {
-  static func createMesh(primitiveType: GEOPrimitive, device: MTLDevice) -> MDLMesh {
+  /// Creates a MDLMesh of one of the primitive types with extant 1.
+  /// - Parameter device: The device the MDLMesh is allocated for.
+  /// - Returns: A primitive MDLMesh.
+  func createMesh(device: MTLDevice) -> MDLMesh {
     let allocator = MTKMeshBufferAllocator(device: device)
-    switch primitiveType {
+    switch self {
     case .icosahedron:
       return MDLMesh(
         icosahedronWithExtent: [1, 1, 1],
