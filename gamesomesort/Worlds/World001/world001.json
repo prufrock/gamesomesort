@@ -200,7 +200,7 @@
                     0.0
                 ],
                 "lights": [],
-                "model": "stair-ramp.usdz",
+                "model": "stair-ramp-up.usdz",
                 "name": "doorL003D001",
                 "onEnter": [
                     {

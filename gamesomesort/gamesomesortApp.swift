@@ -37,6 +37,7 @@ struct gamesomesortApp: App {
               .init(name: "square-bella.usdz", renderInstanced: true),
               .init(name: "tile-tree-three.usdz", renderInstanced: true),
               .init(name: "stair-ramp.usdz", renderInstanced: true),
+              .init(name: "stair-ramp-up.usdz", renderInstanced: true),
             ]
           ),
           fileService: AppCoreConfig.Services.FileService(
