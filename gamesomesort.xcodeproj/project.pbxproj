@@ -87,6 +87,11 @@
 			path = gamesomesortUITests;
 			sourceTree = "<group>";
 		};
+		6337D88830DA2F0A000419E6 /* .github */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = .github;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -133,6 +138,7 @@
 		631E2DAE2DE90E3200A5F49C = {
 			isa = PBXGroup;
 			children = (
+				6337D88830DA2F0A000419E6 /* .github */,
 				631FBF852FE733580054D948 /* AGENTS.md */,
 				637561492FA83A2A00B1D19D /* TileBasedGame.xctestplan */,
 				63A801952F95D0DA00A6CD11 /* GameConfiguration.xctestplan */,
